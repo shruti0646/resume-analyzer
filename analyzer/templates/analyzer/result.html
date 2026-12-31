@@ -1,43 +1,57 @@
 {% extends "analyzer/base.html" %}
 {% block content %}
-<h2>Estimated match: {{ data.score }}%</h2>
-<p class="note">This is an estimate. Real applicant tracking systems work differently from each other.</p>
-{% for warning in data.warnings %}<p class="warning">{{ warning }}</p>{% endfor %}
+<h1>{{ title }}</h1>
+<div class="card score-card">
+  <div class="ring" style="--score: {{ data.score }}"><span>{{ data.score }}%</span></div>
+  <div>
+    <h2>Estimated match</h2>
+    <p class="note">This is an estimate. Employers' systems work differently from each other.</p>
+    {% for warning in data.warnings %}<p class="warning">{{ warning }}</p>{% endfor %}
+  </div>
+</div>
 
-<table>
-  <tr><th>Part</th><th>Weight</th><th>Result</th></tr>
+<div class="card">
+  <h2>Score breakdown</h2>
   {% for part in data.breakdown %}
-  <tr>
-    <td>{{ part.name }}</td>
-    <td>{{ part.weight }}</td>
-    <td>{% if part.percent is None %}Not requested{% else %}{{ part.percent }}%{% endif %}</td>
-  </tr>
+  <p class="row"><span>{{ part.name }} ({{ part.weight }})</span>
+    <span>{% if part.percent is None %}Not requested{% else %}{{ part.percent }}%{% endif %}</span></p>
+  {% if part.percent is not None %}<progress max="100" value="{{ part.percent }}"></progress>{% endif %}
   {% endfor %}
-</table>
+</div>
 
-<h3>Matched skills</h3>
-<p>{% for s in data.matched_skills %}<span class="tag">{{ s }}</span>{% empty %}None{% endfor %}</p>
-<h3>Missing skills</h3>
-<p>{% for s in data.missing_skills %}<span class="tag missing">{{ s }}</span>{% empty %}None{% endfor %}</p>
-<h3>Profile detected</h3>
-<p>Education: {{ data.education }}<br>Experience: {{ data.experience_years }} years</p>
-<p>{% for s in data.skills %}<span class="tag">{{ s }}</span>{% endfor %}</p>
+<div class="grid two">
+  <div class="card"><h2>Matched skills</h2>
+    <p>{% for s in data.matched_skills %}<span class="tag">{{ s }}</span>{% empty %}None{% endfor %}</p></div>
+  <div class="card"><h2>Missing skills</h2>
+    <p>{% for s in data.missing_skills %}<span class="tag missing">{{ s }}</span>{% empty %}None{% endfor %}</p></div>
+</div>
 
-<h3>Suggested roles</h3>
-<ul>
-  {% for r in data.roles %}
-  <li><strong>{{ r.role }}</strong> ({{ r.fit }}% of core skills){% if r.missing %}. To learn: {{ r.missing|join:", " }}{% endif %}</li>
-  {% empty %}<li>Not enough skills were detected.</li>{% endfor %}
-</ul>
+<div class="card">
+  <h2>Profile detected</h2>
+  <p>Education: {{ data.education }}<br>Experience: {{ data.experience_years }} years</p>
+  <p>{% for s in data.skills %}<span class="tag">{{ s }}</span>{% endfor %}</p>
+</div>
 
-<h3>Improvements</h3>
-<ul>
-  {% for tip in data.suggestions %}<li>{{ tip }}</li>{% empty %}<li>No suggestions.</li>{% endfor %}
-</ul>
+<div class="card">
+  <h2>Suggested roles</h2>
+  <ul>
+    {% for r in data.roles %}
+    <li><strong>{{ r.role }}</strong> ({{ r.fit }}% of core skills){% if r.missing %}. To learn: {{ r.missing|join:", " }}{% endif %}</li>
+    {% empty %}<li>Not enough skills were detected.</li>{% endfor %}
+  </ul>
+</div>
 
-<form method="post" action="{% url 'delete' record.pk %}">
-  {% csrf_token %}
-  <button type="submit">Delete this result</button>
-</form>
-<p><a href="{% url 'upload' %}">Analyze another resume</a></p>
+<div class="card">
+  <h2>Improvements</h2>
+  <ul>{% for tip in data.suggestions %}<li>{{ tip }}</li>{% empty %}<li>No suggestions.</li>{% endfor %}</ul>
+</div>
+
+<div class="actions">
+  <button type="button" id="print">Save as PDF</button>
+  {% if record %}
+  <form method="post" action="{% url 'delete' record.pk %}">{% csrf_token %}<button class="danger">Delete report</button></form>
+  {% else %}
+  <a class="button" href="{% url 'upload' %}">Check my resume</a>
+  {% endif %}
+</div>
 {% endblock %}

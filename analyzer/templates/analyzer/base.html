@@ -4,14 +4,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resume Analyzer</title>
+  <meta name="description" content="Compare your resume with a job post and see what is missing.">
+  <title>{{ site_name }}: match your resume to the job</title>
   <link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
 </head>
 <body>
-  <main>
-    <h1><a href="{% url 'upload' %}">Resume Analyzer</a></h1>
-    {% block content %}{% endblock %}
-  </main>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="{% url 'home' %}">{{ site_name }}</a>
+      <div class="links">
+        <a href="{% url 'sample' %}">Sample report</a>
+        <a href="{% url 'pricing' %}">Pricing</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+          <a class="button" href="{% url 'signup' %}">Sign up free</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="wrap">
+    <span>{{ site_name }}</span>
+    <a href="{% url 'privacy' %}">Privacy</a>
+    <a href="{% url 'terms' %}">Terms</a>
+  </footer>
   <script src="{% static 'analyzer/app.js' %}"></script>
 </body>
 </html>

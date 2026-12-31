@@ -1,9 +1,26 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 
 
+class SignUpForm(UserCreationForm):
+    email = forms.EmailField(help_text="Used to reset your password.")
+
+    class Meta:
+        model = User
+        fields = ["username", "email"]
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("An account with this email already exists.")
+        return email
+
+
 class UploadForm(forms.Form):
+    job_title = forms.CharField(label="Job title (optional)", max_length=100, required=False)
     resume = forms.FileField(
         label="Resume (PDF, up to 2 MB)",
         # Very large requests are dropped before validation and arrive as "missing".
@@ -14,7 +31,7 @@ class UploadForm(forms.Form):
         label="Job description",
         min_length=50,
         max_length=10000,
-        widget=forms.Textarea(attrs={"rows": 10}),
+        widget=forms.Textarea(attrs={"rows": 10, "placeholder": "Paste the full job post here"}),
     )
 
     def clean_resume(self):

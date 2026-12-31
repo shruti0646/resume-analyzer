@@ -1,0 +1,17 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<h1>Pricing</h1>
+<div class="grid two">
+  <div class="card">
+    <h2>Free</h2><p class="price">₹0</p>
+    <ul><li>{{ limit }} checks a month</li><li>Full report</li><li>Report history</li></ul>
+    <a class="button" href="{% url 'signup' %}">Start free</a>
+  </div>
+  <div class="card featured">
+    <h2>Pro</h2><p class="price">₹199 <small>per month</small></p>
+    <ul><li>Unlimited checks</li><li>Full report</li><li>Report history</li></ul>
+    <span class="button disabled">Coming soon</span>
+  </div>
+</div>
+<p class="note">Payments are not open yet.</p>
+{% endblock %}

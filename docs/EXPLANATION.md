@@ -22,7 +22,7 @@
 | TF-IDF | Small, fast and explainable | Sentence embeddings understand meaning better but add a large dependency. With only two documents IDF does little, so read this as word overlap |
 | Weighted score | Every point can be explained | A learned model needs real hiring data, and can copy its biases |
 | Rule-based suggestions | Never invent experience | Generated text is richer but can make things up |
-| Server-rendered templates | One app to run and deploy | React is useful for rich interfaces; this has two pages |
+| Server-rendered templates | One app to run and deploy | React is useful for rich interfaces; these pages are simple |
 | Processing during the request | A short PDF is small enough for this | Celery and Redis are worth adding for OCR, batches or slow models |
 
 ## Each part
@@ -48,11 +48,11 @@
 **forms.py and views.py**
 - The first bytes are checked because a file name can be faked.
 - Uploads stay in memory and only results are saved.
-- Result IDs are random UUIDs, and the session is checked before showing or deleting one.
-- A visitor who loses the session cannot reopen a result. Add user accounts for history.
+- Result IDs are random UUIDs, and each report can be opened only by the account that created it.
+- Django's built-in accounts handle password hashing, login and reset.
 
 **models.py**
-- One table. The result is JSON because it is always read as a whole. If you later
+- The result is JSON because it is always read as a whole. If you later
   want reports such as "most common missing skill", move skills into their own tables.
 
 ## Interview questions to prepare
@@ -60,4 +60,4 @@
   score is rule-based and no model was trained.
 - *How accurate is it?* It has not been measured yet. Label 20 to 30 resumes by hand
   and report precision and recall for skills. This is the best next step.
-- *What would you improve?* Embeddings, required versus optional skills, OCR, accounts.
+- *What would you improve?* Embeddings, required versus optional skills, OCR, payments.

@@ -1,0 +1,29 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>See how well your resume fits the job</h1>
+  <p>Upload your resume, paste the job post, and find the missing skills before you apply.</p>
+  <a class="button big" href="{% url 'upload' %}">Check my resume</a>
+  <a class="button big ghost" href="{% url 'sample' %}">View a sample report</a>
+  <p class="note">{{ limit }} free checks every month. No card needed.</p>
+</section>
+
+<h2>How it works</h2>
+<div class="grid">
+  <div class="card"><h3>1. Upload</h3><p>Add your resume as a PDF of up to 2 MB.</p></div>
+  <div class="card"><h3>2. Paste the job</h3><p>Copy the job description you want to apply for.</p></div>
+  <div class="card"><h3>3. Improve</h3><p>Read your score, skill gaps and suggestions.</p></div>
+</div>
+
+<h2>What you get</h2>
+<div class="grid">
+  <div class="card"><h3>Explained score</h3><p>See each part of the score and its weight.</p></div>
+  <div class="card"><h3>Skill gaps</h3><p>Know which listed skills the job asks for and your resume lacks.</p></div>
+  <div class="card"><h3>Role ideas</h3><p>Find roles that suit the skills you already have.</p></div>
+</div>
+
+<h2>Common questions</h2>
+<details><summary>Is this the score an employer sees?</summary><p>No. It is an estimate. Each employer's system works differently.</p></details>
+<details><summary>Do you keep my resume?</summary><p>The PDF and its full text are not saved. Your report is saved until you delete it.</p></details>
+<details><summary>Will a scanned resume work?</summary><p>No. The PDF must contain selectable text.</p></details>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<h1>Your reports</h1>
+<p>
+  {% if remaining is None %}Pro plan: unlimited checks.
+  {% else %}Free plan: {{ remaining }} check{{ remaining|pluralize }} left this month.{% endif %}
+</p>
+<a class="button" href="{% url 'upload' %}">New check</a>
+{% if reports %}
+<table>
+  <tr><th>Job</th><th>Date</th><th>Score</th></tr>
+  {% for r in reports %}
+  <tr>
+    <td><a href="{% url 'result' r.pk %}">{{ r.job_title|default:"Untitled job" }}</a></td>
+    <td>{{ r.created_at|date:"d M Y" }}</td>
+    <td>{{ r.score }}%</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="note">No reports yet. Run your first check.</p>
+{% endif %}
+
+<details>
+  <summary>Delete my account</summary>
+  <p>This removes your account and all reports. It cannot be undone.</p>
+  <form method="post" action="{% url 'delete_account' %}">{% csrf_token %}<button class="danger">Delete account</button></form>
+</details>
+{% endblock %}

@@ -1,10 +1,13 @@
 {% extends "analyzer/base.html" %}
 {% block content %}
-<p>Upload a resume and paste a job description to see how well they match.</p>
-<form id="upload-form" method="post" enctype="multipart/form-data">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Analyze</button>
-</form>
-<p class="note">Your PDF is not saved. Only the analysis results are stored.</p>
+<div class="narrow card">
+  <h1>New resume check</h1>
+  {% if remaining is not None %}<p class="note">{{ remaining }} free check{{ remaining|pluralize }} left this month.</p>{% endif %}
+  <form id="upload-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Analyze</button>
+  </form>
+  <p class="note">Your PDF is not saved. Only the report is stored.</p>
+</div>
 {% endblock %}

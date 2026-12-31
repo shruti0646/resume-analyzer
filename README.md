@@ -9,6 +9,8 @@ missing skills, suggested roles and improvement tips.
 - ATS-style score with a visible breakdown
 - Missing skills, role suggestions and improvement tips
 - Privacy: the PDF and its full text are not stored
+- Accounts, password reset, report history and account deletion
+- Free plan limit, pricing page, public sample report, save as PDF
 
 ## Tech stack
 Python, Django, spaCy, scikit-learn, pdfplumber, MySQL (SQLite for quick start),
@@ -73,3 +75,28 @@ docs/EXPLANATION.md     how each part works and why
 Set `DEBUG=False`, a strong `SECRET_KEY` and your `ALLOWED_HOSTS`. Serve over
 HTTPS with a production WSGI server, run `collectstatic` and serve the static
 files, add rate limiting, and delete old results on a schedule.
+
+## Plans
+Free users get 5 checks a month. To make someone Pro, create a superuser
+(`python manage.py createsuperuser`), open `/admin/` and add the user to a
+group named `pro`. Online payment is not built.
+
+## Deploying
+Set these on your host: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`,
+`CSRF_TRUSTED_ORIGINS` (for example `https://yourdomain.com`), the `DB_*`
+values for MySQL, and the `EMAIL_*` values. Set `BEHIND_PROXY=True` only if
+your host terminates HTTPS in front of the app.
+
+    pip install -r requirements-mysql.txt
+    python manage.py collectstatic --noinput
+    python manage.py migrate
+    gunicorn config.wsgi
+
+SQLite files are lost on hosts with temporary disks, so use a managed database.
+
+## Before charging money
+- Add a payment gateway and verify its webhooks on the server.
+- Add rate limits on login, sign-up and uploads, and verify email addresses.
+- Have the privacy policy and terms reviewed.
+- Check that your chosen product name is free to use.
+- Back up the database and monitor errors.

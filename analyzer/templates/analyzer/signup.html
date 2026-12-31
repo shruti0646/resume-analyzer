@@ -1,0 +1,8 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<div class="narrow card">
+  <h1>Create your account</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button>Sign up</button></form>
+  <p class="note">By signing up you accept the <a href="{% url 'terms' %}">terms</a> and <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+</div>
+{% endblock %}
