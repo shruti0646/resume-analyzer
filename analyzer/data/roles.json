@@ -1,0 +1,10 @@
+{
+  "Python Backend Developer": ["Python", "Django", "REST API", "SQL", "MySQL", "Git", "Docker"],
+  "Full-Stack Developer": ["JavaScript", "HTML", "CSS", "React", "Python", "Django", "SQL", "Git"],
+  "Front-End Developer": ["JavaScript", "TypeScript", "HTML", "CSS", "React", "Git"],
+  "Java Developer": ["Java", "Spring Boot", "REST API", "SQL", "Git"],
+  "Data Analyst": ["SQL", "Excel", "Python", "Pandas", "Power BI", "Tableau", "Data Analysis"],
+  "Machine Learning Engineer": ["Python", "Machine Learning", "scikit-learn", "Pandas", "NumPy", "TensorFlow", "Docker"],
+  "NLP Engineer": ["Python", "NLP", "spaCy", "Machine Learning", "PyTorch", "Git"],
+  "DevOps Engineer": ["Linux", "Docker", "Kubernetes", "AWS", "CI/CD", "Git"]
+}

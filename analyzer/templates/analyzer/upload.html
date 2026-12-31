@@ -1,0 +1,10 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<p>Upload a resume and paste a job description to see how well they match.</p>
+<form id="upload-form" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Analyze</button>
+</form>
+<p class="note">Your PDF is not saved. Only the analysis results are stored.</p>
+{% endblock %}

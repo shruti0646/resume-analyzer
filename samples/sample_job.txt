@@ -1,0 +1,6 @@
+Python Backend Developer
+
+We need 1+ years of experience building web applications.
+Required skills: Python, Django, REST APIs, MySQL, Git and Docker.
+You will design APIs, write unit tests and improve database queries.
+Education: Bachelor's degree in Computer Science or similar.

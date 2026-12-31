@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Analyzer</title>
+  <link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
+</head>
+<body>
+  <main>
+    <h1><a href="{% url 'upload' %}">Resume Analyzer</a></h1>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'analyzer/app.js' %}"></script>
+</body>
+</html>

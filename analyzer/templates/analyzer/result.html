@@ -1,0 +1,43 @@
+{% extends "analyzer/base.html" %}
+{% block content %}
+<h2>Estimated match: {{ data.score }}%</h2>
+<p class="note">This is an estimate. Real applicant tracking systems work differently from each other.</p>
+{% for warning in data.warnings %}<p class="warning">{{ warning }}</p>{% endfor %}
+
+<table>
+  <tr><th>Part</th><th>Weight</th><th>Result</th></tr>
+  {% for part in data.breakdown %}
+  <tr>
+    <td>{{ part.name }}</td>
+    <td>{{ part.weight }}</td>
+    <td>{% if part.percent is None %}Not requested{% else %}{{ part.percent }}%{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Matched skills</h3>
+<p>{% for s in data.matched_skills %}<span class="tag">{{ s }}</span>{% empty %}None{% endfor %}</p>
+<h3>Missing skills</h3>
+<p>{% for s in data.missing_skills %}<span class="tag missing">{{ s }}</span>{% empty %}None{% endfor %}</p>
+<h3>Profile detected</h3>
+<p>Education: {{ data.education }}<br>Experience: {{ data.experience_years }} years</p>
+<p>{% for s in data.skills %}<span class="tag">{{ s }}</span>{% endfor %}</p>
+
+<h3>Suggested roles</h3>
+<ul>
+  {% for r in data.roles %}
+  <li><strong>{{ r.role }}</strong> ({{ r.fit }}% of core skills){% if r.missing %}. To learn: {{ r.missing|join:", " }}{% endif %}</li>
+  {% empty %}<li>Not enough skills were detected.</li>{% endfor %}
+</ul>
+
+<h3>Improvements</h3>
+<ul>
+  {% for tip in data.suggestions %}<li>{{ tip }}</li>{% empty %}<li>No suggestions.</li>{% endfor %}
+</ul>
+
+<form method="post" action="{% url 'delete' record.pk %}">
+  {% csrf_token %}
+  <button type="submit">Delete this result</button>
+</form>
+<p><a href="{% url 'upload' %}">Analyze another resume</a></p>
+{% endblock %}
